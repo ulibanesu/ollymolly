@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# SPA shell only — real 404s are handled client-side with noindex
+Disallow: /404
+
+Sitemap: https://ollymollymusic.com/sitemap.xml
