@@ -23,6 +23,11 @@ export function Nav() {
   useEffect(() => {
     document.body.classList.toggle("menu-open", menu);
     if (!menu) {
+      // Ensure unlock if a previous lock got stuck
+      document.body.style.position = "";
+      document.body.style.top = "";
+      document.body.style.overflow = "";
+      document.documentElement.style.overflow = "";
       return () => document.body.classList.remove("menu-open");
     }
     const unlock = lockBodyScroll();

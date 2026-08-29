@@ -319,6 +319,13 @@ export function Home() {
           aria-hidden
         />
         <div className="home-hero-grain pointer-events-none absolute inset-0" aria-hidden />
+        <div className="home-hero-vignette pointer-events-none absolute inset-0" aria-hidden />
+        <div className="home-hero-eq pointer-events-none absolute inset-x-0 bottom-24 flex justify-center gap-1.5 sm:bottom-28" aria-hidden>
+          {Array.from({ length: 12 }, (_, i) => (
+            <span key={i} style={{ animationDelay: `${i * 0.08}s` }} />
+          ))}
+        </div>
+        <div className="home-hero-scan pointer-events-none absolute inset-0" aria-hidden />
         <motion.div
           style={{ opacity: heroOpacity }}
           className="pointer-events-none absolute inset-x-0 bottom-[max(1.5rem,env(safe-area-inset-bottom))] flex justify-center sm:bottom-8"
@@ -329,9 +336,34 @@ export function Home() {
         </motion.div>
       </section>
 
+      <div className="home-strip overflow-hidden border-y border-ink/10 bg-ink py-3 text-paper" aria-hidden>
+        <div className="marquee-track home-strip-track">
+          {Array.from({ length: 14 }, (_, i) => (
+            <span key={i} className="mx-6 text-2xl uppercase italic tracking-wide sm:text-3xl" style={{ fontFamily: "var(--font-poster)" }}>
+              Make Great Music Again · Olly Molly Records ·
+            </span>
+          ))}
+        </div>
+      </div>
+
       {campaigns.map((c, i) => (
         <CampaignBlock key={c.to + c.title} c={c} index={i} />
       ))}
+
+      <div className="home-strip home-strip-alt overflow-hidden py-3" aria-hidden>
+        <div className="marquee-track marquee-reverse home-strip-track">
+          {campaigns.map((c, i) => (
+            <span key={`${c.title}-${i}`} className="mx-6 text-2xl uppercase tracking-wide sm:text-3xl" style={{ fontFamily: "var(--font-poster)" }}>
+              {c.title} ·
+            </span>
+          ))}
+          {campaigns.map((c, i) => (
+            <span key={`dup-${c.title}-${i}`} className="mx-6 text-2xl uppercase tracking-wide sm:text-3xl" style={{ fontFamily: "var(--font-poster)" }}>
+              {c.title} ·
+            </span>
+          ))}
+        </div>
+      </div>
 
       <section className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5">
         {gallery.map((shot, i) => (

@@ -1,31 +1,42 @@
-/** iOS-safe body scroll lock while menus/drawers are open. */
+/** Body scroll lock while menus/drawers are open.
+ * Avoids position:fixed (easy to leave stuck after HMR / route changes).
+ */
 let locks = 0;
-let scrollY = 0;
+
+function applyLock() {
+  const html = document.documentElement;
+  const body = document.body;
+  html.style.overflow = "hidden";
+  body.style.overflow = "hidden";
+  body.classList.add("scroll-locked");
+}
+
+function clearLock() {
+  const html = document.documentElement;
+  const body = document.body;
+  html.style.overflow = "";
+  body.style.overflow = "";
+  // Clear any leftover fixed-lock styles from older builds
+  body.style.position = "";
+  body.style.top = "";
+  body.style.left = "";
+  body.style.right = "";
+  body.style.width = "";
+  body.classList.remove("scroll-locked", "menu-open", "drawer-open");
+}
+
+/** Force-unlock — safe to call on route change / mount. */
+export function forceUnlockBodyScroll() {
+  locks = 0;
+  clearLock();
+}
 
 export function lockBodyScroll() {
   if (typeof document === "undefined") return () => {};
-  if (locks === 0) {
-    scrollY = window.scrollY;
-    const body = document.body;
-    body.style.position = "fixed";
-    body.style.top = `-${scrollY}px`;
-    body.style.left = "0";
-    body.style.right = "0";
-    body.style.width = "100%";
-    body.classList.add("scroll-locked");
-  }
+  if (locks === 0) applyLock();
   locks += 1;
   return () => {
     locks = Math.max(0, locks - 1);
-    if (locks === 0) {
-      const body = document.body;
-      body.style.position = "";
-      body.style.top = "";
-      body.style.left = "";
-      body.style.right = "";
-      body.style.width = "";
-      body.classList.remove("scroll-locked");
-      window.scrollTo(0, scrollY);
-    }
+    if (locks === 0) clearLock();
   };
 }

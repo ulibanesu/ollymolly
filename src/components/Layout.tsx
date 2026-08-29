@@ -1,7 +1,10 @@
 import { AnimatePresence, motion } from "framer-motion";
+import { useEffect } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import { ease } from "../lib/fx";
+import { forceUnlockBodyScroll } from "../lib/scrollLock";
 import { Cart } from "./Cart";
+import { CursorGlow } from "./CursorGlow";
 import { Footer } from "./Footer";
 import { Loader } from "./Loader";
 import { Nav } from "./Nav";
@@ -14,9 +17,15 @@ export function Layout() {
   const location = useLocation();
   const home = location.pathname === "/";
 
+  // Clear any stuck scroll lock (menu/drawer / HMR leftovers)
+  useEffect(() => {
+    forceUnlockBodyScroll();
+  }, [location.pathname]);
+
   return (
     <div className={`min-h-dvh ${home ? "bg-white" : "bg-paper"}`}>
       {!home && <div className="grain" />}
+      <CursorGlow />
       <SmoothScroll />
       <ScrollToTop />
       <Loader />
