@@ -15,6 +15,14 @@ import { absoluteUrl, breadcrumbJsonLd, pageTitle, site } from "../lib/site";
 
 const campaigns = [
   {
+    to: "/releases/the-homecoming",
+    image: "/images/covers/the-homecoming.jpg",
+    title: "The Homecoming",
+    text: "The new album. Twenty-three tracks. Out now.",
+    layout: "left-high",
+    accent: "#ffb15a",
+  },
+  {
     to: "/dates",
     image: "/images/covers/first-light.jpeg",
     title: "Ola Ibiza",

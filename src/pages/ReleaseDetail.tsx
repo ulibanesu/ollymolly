@@ -5,7 +5,13 @@ import { releases } from "../data/content";
 import { VinylDisc } from "../components/VinylDisc";
 import { Magnetic, ease } from "../lib/fx";
 import { useRadio } from "../lib/radio";
-import { absoluteUrl, breadcrumbJsonLd, isoDuration, site } from "../lib/site";
+import {
+  absoluteUrl,
+  breadcrumbJsonLd,
+  isoDuration,
+  listenPath,
+  site,
+} from "../lib/site";
 
 export function ReleaseDetail() {
   const { slug } = useParams();
@@ -49,6 +55,9 @@ export function ReleaseDetail() {
             datePublished: release.year,
             byArtist: { "@id": `${site.url}/#artist` },
             url: absoluteUrl(`/releases/${release.slug}`),
+            ...(release.links?.length
+              ? { sameAs: release.links.map((link) => link.href) }
+              : {}),
             ...(release.type === "Album"
               ? {
                   numTracks: release.tracks.length,
@@ -110,6 +119,39 @@ export function ReleaseDetail() {
           <p className="mt-6 text-sm text-muted">
             Olly Molly · {release.genre} · Olly Molly Records
           </p>
+          {release.links && release.links.length > 0 && (
+            <div className="mt-8">
+              <p className="text-[11px] uppercase tracking-[0.28em] text-sunset">
+                Listen
+              </p>
+              <ul className="mt-4 flex max-w-md flex-wrap gap-2">
+                {release.links.map((link) => (
+                  <li key={link.href}>
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex min-h-11 items-center gap-2 border border-ink px-3 py-2 text-[11px] uppercase tracking-[0.18em]"
+                    >
+                      {link.logo && (
+                        <img
+                          src={link.logo}
+                          alt=""
+                          className="h-5 w-5 shrink-0 object-contain"
+                        />
+                      )}
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-4 text-[11px] uppercase tracking-[0.22em]">
+                <Link to={listenPath(release.slug)} className="text-sunset">
+                  Share link →
+                </Link>
+              </p>
+            </div>
+          )}
           {release.slug === "bella-hadid" && (
             <Magnetic>
               <button

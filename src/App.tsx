@@ -12,6 +12,7 @@ import { Product } from "./pages/Product";
 import { ReleaseDetail } from "./pages/ReleaseDetail";
 import { Releases } from "./pages/Releases";
 import { Shop } from "./pages/Shop";
+import { SmartLink } from "./pages/SmartLink";
 
 export function App() {
   return (
@@ -19,6 +20,7 @@ export function App() {
       <CartProvider>
         <BrowserRouter>
           <Routes>
+            <Route path="/listen/:slug" element={<SmartLink />} />
             <Route element={<Layout />}>
               <Route path="/" element={<Home />} />
               <Route path="/news" element={<News />} />

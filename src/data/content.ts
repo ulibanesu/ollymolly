@@ -24,9 +24,88 @@ export type Release = {
   genre: string;
   blurb: string;
   tracks: { n: string; title: string; time?: string }[];
+  links?: { label: string; href: string; logo?: string }[];
 };
 
 export const releases: Release[] = [
+  {
+    slug: "the-homecoming",
+    title: "The Homecoming",
+    type: "Album",
+    year: "2026",
+    date: "16.12.2026",
+    cover: "/images/covers/the-homecoming.jpg",
+    genre: "Deep House",
+    blurb:
+      "The new album. Twenty-three tracks, out now — from In the Dark to Coming Home.",
+    tracks: [
+      { n: "01", title: "In the Dark", time: "04:09" },
+      { n: "02", title: "Move with Me", time: "03:30" },
+      { n: "03", title: "Back and Forth", time: "03:11" },
+      { n: "04", title: "Through Me", time: "04:27" },
+      { n: "05", title: "Keep the Fire Within", time: "03:43" },
+      { n: "06", title: "Unlatched", time: "03:57" },
+      { n: "07", title: "Strike It Up", time: "04:01" },
+      { n: "08", title: "Into the Fade", time: "04:43" },
+      { n: "09", title: "Echoes", time: "04:02" },
+      { n: "10", title: "Awake Inside the Dream", time: "04:28" },
+      { n: "11", title: "Until the Room Turns", time: "03:43" },
+      { n: "12", title: "Stay with Me After Midnight", time: "02:03" },
+      { n: "13", title: "After Midnight", time: "04:59" },
+      { n: "14", title: "Say It Again", time: "05:10" },
+      { n: "15", title: "For a Minute", time: "04:12" },
+      { n: "16", title: "Late Night Heat", time: "03:07" },
+      { n: "17", title: "Black Glass Pulse", time: "04:44" },
+      { n: "18", title: "Sirens", time: "04:29" },
+      { n: "19", title: "Stay a Little", time: "03:08" },
+      { n: "20", title: "Paper Cup Parade", time: "03:34" },
+      { n: "21", title: "One Small Sound Remains", time: "03:12" },
+      { n: "22", title: "Out of Habit", time: "04:28" },
+      { n: "23", title: "Coming Home", time: "04:08" },
+    ],
+    links: [
+      {
+        label: "Beatport",
+        href: "https://www.beatport.com/release/the-homecoming/7839609",
+        logo: "/images/platforms/beatport.png",
+      },
+      {
+        label: "TIDAL",
+        href: "https://tidal.com/album/the-homecoming/588682132",
+        logo: "/images/platforms/tidal.png",
+      },
+      {
+        label: "Spotify",
+        href: "https://open.spotify.com/album/56ihbrRlfzOOb5v2rqaCx7",
+        logo: "/images/platforms/spotify.png",
+      },
+      {
+        label: "Apple Music",
+        href: "https://music.apple.com/us/album/the-homecoming/6848646314",
+        logo: "/images/platforms/apple-music.png",
+      },
+      {
+        label: "YouTube Music",
+        href: "https://music.youtube.com/playlist?list=OLAK5uy_lLpIIGnlpHWqQw8V9Bi14ELVSMIeEF8IM",
+        logo: "/images/platforms/youtube-music.png",
+      },
+      {
+        label: "Deezer",
+        href: "https://www.deezer.com/en/album/1172093242",
+        logo: "/images/platforms/deezer.png",
+      },
+      {
+        label: "Amazon Music UK",
+        href: "https://music.amazon.co.uk/albums/B0HWL9JZKC",
+        logo: "/images/platforms/amazon-music.png",
+      },
+      {
+        label: "Amazon Music US",
+        href: "https://music.amazon.com/albums/B0HWL6R6FJ",
+        logo: "/images/platforms/amazon-music.png",
+      },
+    ],
+  },
   {
     slug: "the-monopoly-of-heart",
     title: "The Monopoly of Heart",
@@ -159,6 +238,18 @@ export type NewsItem = {
 };
 
 export const news: NewsItem[] = [
+  {
+    slug: "the-homecoming-out-now",
+    kicker: "Releases",
+    title: "The Homecoming is out now",
+    excerpt:
+      "Twenty-three tracks. The new album is on Spotify, Apple Music, Beatport, and the rest of the floor.",
+    body: "The Homecoming is out now on Olly Molly Records. Twenty-three tracks, from In the Dark to Coming Home. Stream it on Beatport, TIDAL, Spotify, Apple Music, YouTube Music, Deezer, and Amazon Music.",
+    date: "16.12.2026",
+    image: "/images/covers/the-homecoming.jpg",
+    href: "/listen/the-homecoming",
+    cta: "Listen",
+  },
   {
     slug: "radio-bella-hadid",
     kicker: "Radio",
@@ -523,7 +614,7 @@ export const manifesto = {
     "Olly Molly has a knack for blurring the lines between cultures through music, seamlessly incorporating global sounds with house and electronic beats.",
     "The Corsica-born, London-based producer grew up with a Lebanese father and a French mother. Western records and Eastern records lived in the same room. He started on drums in a rock band, then guitar, then piano. At twenty he moved into production — not as a shortcut, but because a memorable song asks for patience.",
     "Daft Punk, Beethoven, Bob Marley, Michael Jackson. The through-line is not genre. It is the feeling that a record can rearrange a night.",
-    "The Monopoly of Heart, his first album, is seventeen tracks of that idea: Capri for the dance, Habibi for Umm Kulthum, Africa and Jungle for the deeper weather. It is only the beginning.",
+    "The Monopoly of Heart, his first album, is seventeen tracks of that idea: Capri for the dance, Habibi for Umm Kulthum, Africa and Jungle for the deeper weather. The Homecoming, out now, is twenty-three more — from In the Dark to Coming Home.",
     "This house is a label, a shop, a radio, and a calendar. Come for the records. Stay for the long blend.",
   ],
 };

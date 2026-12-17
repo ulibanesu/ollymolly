@@ -10,7 +10,7 @@ export function Releases() {
     <div className="bg-ink px-4 pb-24 pt-[max(7rem,calc(env(safe-area-inset-top)+5.5rem))] text-paper sm:px-5 md:px-10">
       <Seo
         title="Releases"
-        description="Olly Molly Records catalogue — albums and singles. Deep house with global sounds. Habibi, Bella Hadid, The Monopoly of Heart, and more."
+        description="Olly Molly Records catalogue — albums and singles. Deep house with global sounds. The Homecoming, Habibi, Bella Hadid, The Monopoly of Heart, and more."
         path="/releases"
         image="/images/covers/tmoh.png"
         imageAlt="The Monopoly of Heart album cover"

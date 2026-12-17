@@ -40,6 +40,7 @@ export const site = {
     "electronic music",
     "Habibi",
     "Bella Hadid",
+    "The Homecoming",
     "The Monopoly of Heart",
     "Make Great Music Again",
   ],
@@ -72,6 +73,14 @@ export function publicSitemapEntries(lastmod = new Date().toISOString().slice(0,
       priority: 0.8,
       lastmod,
     });
+    if (r.links?.length) {
+      pages.push({
+        path: `/listen/${r.slug}`,
+        changefreq: "monthly",
+        priority: 0.8,
+        lastmod,
+      });
+    }
   }
   for (const p of products) {
     pages.push({
@@ -82,6 +91,11 @@ export function publicSitemapEntries(lastmod = new Date().toISOString().slice(0,
     });
   }
   return pages;
+}
+
+/** Fan-facing smart link for a release that has streaming links. */
+export function listenPath(slug: string): string {
+  return `/listen/${slug}`;
 }
 
 export function absoluteUrl(path = "/"): string {

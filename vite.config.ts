@@ -19,11 +19,22 @@ function buildSitemapXml(origin: string, lastmod: string): string {
     { path: "/dates", changefreq: "weekly", priority: "0.8" },
     { path: "/news", changefreq: "weekly", priority: "0.7" },
     { path: "/contact", changefreq: "monthly", priority: "0.6" },
-    ...releases.map((r) => ({
-      path: `/releases/${r.slug}`,
-      changefreq: "monthly",
-      priority: "0.8",
-    })),
+    ...releases.flatMap((r) => [
+      {
+        path: `/releases/${r.slug}`,
+        changefreq: "monthly",
+        priority: "0.8",
+      },
+      ...(r.links?.length
+        ? [
+            {
+              path: `/listen/${r.slug}`,
+              changefreq: "monthly",
+              priority: "0.8",
+            },
+          ]
+        : []),
+    ]),
     ...products.map((p) => ({
       path: `/shop/${p.slug}`,
       changefreq: "monthly",
