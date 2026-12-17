@@ -1,4 +1,5 @@
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { Analytics } from "./components/Analytics";
 import { Layout } from "./components/Layout";
 import { CartProvider } from "./lib/cart";
 import { RadioProvider } from "./lib/radio";
@@ -36,6 +37,7 @@ export function App() {
               <Route path="*" element={<NotFound />} />
             </Route>
           </Routes>
+          <Analytics />
         </BrowserRouter>
       </CartProvider>
     </RadioProvider>
