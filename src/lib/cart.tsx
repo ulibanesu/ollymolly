@@ -24,7 +24,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const value = useMemo<CartCtx>(() => {
     const add = (slug: string) => {
       const product = products.find((p) => p.slug === slug);
-      if (!product) return;
+      if (!product || product.soldOut) return;
       setLines((prev) => {
         const existing = prev.find((l) => l.product.slug === slug);
         if (existing) {

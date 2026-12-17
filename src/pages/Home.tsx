@@ -32,9 +32,9 @@ const campaigns = [
   },
   {
     to: "/shop",
-    image: "/images/shop/merch-4.png",
-    title: "New drop",
-    text: "Embroidery, hardware, the Monopoly cap. In the shop now.",
+    image: "/images/covers/the-homecoming.jpg",
+    title: "On wax",
+    text: "The albums, on vinyl. In the shop now.",
     layout: "right-high",
     accent: "#6ec8ff",
   },

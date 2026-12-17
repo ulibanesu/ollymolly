@@ -17,7 +17,7 @@ export function About() {
   const heroOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0]);
 
   return (
-    <div className="about-page overflow-x-hidden bg-ink text-paper">
+    <div className="about-page side-clear overflow-x-hidden bg-ink text-paper">
       <Seo
         title="About"
         description={`${manifesto.lede} ${site.tagline}. Corsica-born, London-based deep house.`}
@@ -72,7 +72,7 @@ export function About() {
 
         <motion.div
           style={{ opacity: heroOpacity }}
-          className="relative z-10 w-full px-4 pb-[max(2.5rem,env(safe-area-inset-bottom))] pt-[max(5.5rem,calc(env(safe-area-inset-top)+4rem))] sm:px-6 sm:pb-14 md:px-10 lg:pl-[16vw]"
+          className="relative z-10 w-full px-4 pb-[max(2.5rem,env(safe-area-inset-bottom))] pt-[max(5.5rem,calc(env(safe-area-inset-top)+4rem))] sm:px-6 sm:pb-14 md:px-10"
         >
           <motion.div
             initial={{ opacity: 0, y: 14 }}

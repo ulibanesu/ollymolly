@@ -7,7 +7,7 @@ import { absoluteUrl, breadcrumbJsonLd, site } from "../lib/site";
 
 export function Releases() {
   return (
-    <div className="bg-ink px-4 pb-24 pt-[max(7rem,calc(env(safe-area-inset-top)+5.5rem))] text-paper sm:px-5 md:px-10">
+    <div className="side-clear bg-ink px-4 pb-24 pt-[max(7rem,calc(env(safe-area-inset-top)+5.5rem))] text-paper sm:px-5 md:px-10">
       <Seo
         title="Releases"
         description="Olly Molly Records catalogue — albums and singles. Deep house with global sounds. The Homecoming, Habibi, Bella Hadid, The Monopoly of Heart, and more."
@@ -48,7 +48,7 @@ export function Releases() {
       <h1 className="wordmark mt-4 text-[clamp(2.75rem,14vw,6rem)] sm:text-8xl">
         <SplitInView text="Releases" />
       </h1>
-      <p className="serif mt-6 max-w-xl text-xl italic text-sand sm:text-2xl">
+      <p className="serif mt-6 max-w-xl text-xl italic text-sand sm:text-2xl lg:max-w-[min(36rem,calc(50vw-12rem))]">
         Deep house with global sounds. Tap a sleeve — the disc comes out.
       </p>
       <div className="mt-12 grid gap-x-4 gap-y-12 sm:mt-16 sm:grid-cols-2 sm:gap-x-8 sm:gap-y-20 lg:grid-cols-3">

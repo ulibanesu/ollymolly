@@ -118,6 +118,23 @@ body.menu-open .sticky-home-logo {
   font-family: var(--font-serif);
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .page-in {
+    animation: page-in 0.45s var(--ease-out-expo) both;
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 .grain {
   pointer-events: none;
   position: fixed;
@@ -363,6 +380,13 @@ body.menu-open .sticky-home-logo {
 
 .img-reveal:hover img {
   transform: scale(1.06);
+}
+
+/* Desktop side nav sits in this column. Keep page content out of it. */
+@media (min-width: 1024px) {
+  .side-clear {
+    padding-left: max(11.5rem, calc(3vw + 9rem));
+  }
 }
 
 .nav-link {

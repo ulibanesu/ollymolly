@@ -1,7 +1,5 @@
-import { AnimatePresence, motion } from "framer-motion";
 import { useEffect } from "react";
 import { Outlet, useLocation } from "react-router-dom";
-import { ease } from "../lib/fx";
 import { forceUnlockBodyScroll } from "../lib/scrollLock";
 import { Cart } from "./Cart";
 import { CursorGlow } from "./CursorGlow";
@@ -39,19 +37,9 @@ export function Layout() {
       </a>
       <Radio />
       <Cart />
-      <AnimatePresence mode="wait">
-        <motion.main
-          id="main"
-          key={location.pathname}
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -16 }}
-          transition={{ duration: 0.55, delay: 0.1, ease }}
-          className="overflow-x-hidden"
-        >
-          <Outlet />
-        </motion.main>
-      </AnimatePresence>
+      <main id="main" key={location.pathname} className="page-in overflow-x-hidden">
+        <Outlet />
+      </main>
       <Footer />
     </div>
   );

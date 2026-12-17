@@ -443,9 +443,20 @@ export type Product = {
   image: string;
   tag?: string;
   description: string;
+  soldOut: boolean;
 };
 
-export const products: Product[] = [
+const catalog: Omit<Product, "soldOut">[] = [
+  {
+    slug: "the-homecoming-vinyl",
+    title: "The Homecoming — Vinyl",
+    price: 36,
+    category: "Vinyl",
+    image: "/images/covers/the-homecoming.jpg",
+    tag: "New",
+    description:
+      "The new album on vinyl. Twenty-three tracks, from In the Dark to Coming Home.",
+  },
   {
     slug: "monopoly-vinyl",
     title: "The Monopoly of Heart — Vinyl",
@@ -456,157 +467,12 @@ export const products: Product[] = [
     description:
       "Black 12\" in a cream inner sleeve. The studio-at-sunset painting on the front. Seventeen tracks, one sitting.",
   },
-  {
-    slug: "bella-vinyl",
-    title: "Bella Hadid — 12\"",
-    price: 22,
-    category: "Vinyl",
-    image: "/images/covers/bella.png",
-    description: "The fashion cut on wax. One sided, because some records should not have a B.",
-  },
-  {
-    slug: "castlemania-vinyl",
-    title: "Castlemania — Vinyl",
-    price: 32,
-    category: "Vinyl",
-    image: "/images/shop/product-7.jpg",
-    tag: "Limited",
-    description: "Terracotta disc, checkered sleeve. A colourway for the late room.",
-  },
-  {
-    slug: "habibi-cassette",
-    title: "Habibi — Cassette",
-    price: 18,
-    category: "Cassette",
-    image: "/images/covers/habibi.png",
-    description:
-      "Peach shell, white type, Arabic title on the spine. Made to live in a car from 1998.",
-  },
-  {
-    slug: "another-one-cassette",
-    title: "Another One — Cassette",
-    price: 16,
-    category: "Cassette",
-    image: "/images/shop/product-2.jpg",
-    description: "Clear shell, portrait J-card. The one you leave in a borrowed car.",
-  },
-  {
-    slug: "skull-cassette",
-    title: "Raw Language — Cassette",
-    price: 16,
-    category: "Cassette",
-    image: "/images/shop/product-8.jpg",
-    description: "Coral insert, sliced skull. For decks that still eat tape.",
-  },
-  {
-    slug: "monopoly-cap",
-    title: "Designed Retro Cap",
-    price: 42,
-    category: "Apparel",
-    image: "/images/shop/merch-5.png",
-    tag: "New",
-    description: "Forest six-panel. Gold knot embroidery. The one from the shop window.",
-  },
-  {
-    slug: "riviera-longsleeve",
-    title: "Riviera long sleeve",
-    price: 68,
-    category: "Apparel",
-    image: "/images/shop/merch-4.png",
-    description:
-      "White ringer, forest collar and cuffs. Vintage kids graphic at the heart.",
-  },
-  {
-    slug: "smoke-cd",
-    title: "Afterhours — CD",
-    price: 18,
-    category: "Object",
-    image: "/images/shop/product-16.jpg",
-    description: "Jewel case, grain portrait, the smoke still in the room.",
-  },
-  {
-    slug: "raw-language-cd",
-    title: "Raw Language — CD",
-    price: 18,
-    category: "Object",
-    image: "/images/shop/product-18.jpg",
-    description: "Ochre digipak, pink figure, teal tray. A physical for the long blend.",
-  },
-  {
-    slug: "how-we-got-by",
-    title: "How We Got By — Print",
-    price: 40,
-    category: "Object",
-    image: "/images/shop/product-9.jpg",
-    description: "Skate, grain, yellow type. 40 × 40 cm, unframed.",
-  },
-  {
-    slug: "curtain-print",
-    title: "Red Room — Print",
-    price: 45,
-    category: "Object",
-    image: "/images/shop/product-3.jpg",
-    tag: "Limited",
-    description: "Curtains, tub, a cigarette. Numbered to 50.",
-  },
-  {
-    slug: "carnival-print",
-    title: "Carnival — Print",
-    price: 40,
-    category: "Object",
-    image: "/images/shop/product-6.jpg",
-    description: "Halftone beach, oversized heads. The surrealist shop poster.",
-  },
-  {
-    slug: "artist-print",
-    title: "Artist — Print",
-    price: 40,
-    category: "Object",
-    image: "/images/shop/product-17.jpg",
-    description: "Teal grain portrait. The cover they keep asking for.",
-  },
-  {
-    slug: "smoke-print",
-    title: "Smoke — Print",
-    price: 40,
-    category: "Object",
-    image: "/images/shop/product-1.jpg",
-    description: "Low angle, film grain, the exhale. 40 × 40 cm.",
-  },
-  {
-    slug: "mina-print",
-    title: "Mina — Print",
-    price: 40,
-    category: "Object",
-    image: "/images/covers/mina.jpeg",
-    description: "Black-and-white chic. A profile in a car window.",
-  },
-  {
-    slug: "jungle-print",
-    title: "Jungle — Print",
-    price: 40,
-    category: "Object",
-    image: "/images/covers/jungle.png",
-    description: "The first door he opened. Heavy stock, 40 × 40 cm.",
-  },
-  {
-    slug: "africa-print",
-    title: "Africa — Studio print",
-    price: 45,
-    category: "Object",
-    image: "/images/covers/africa.png",
-    tag: "Limited",
-    description: "Giclée on heavy stock. 40 × 40 cm. Numbered to 100.",
-  },
-  {
-    slug: "first-light-print",
-    title: "First Light — Print",
-    price: 40,
-    category: "Object",
-    image: "/images/covers/first-light.jpeg",
-    description: "The red sun, the black water. 50 × 50 cm, unframed.",
-  },
 ];
+
+export const products: Product[] = catalog.map((product) => ({
+  ...product,
+  soldOut: true,
+}));
 
 export const manifesto = {
   lede: "East is not a sample. West is not a template. The floor is the only border that matters.",

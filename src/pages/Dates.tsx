@@ -6,7 +6,7 @@ import { absoluteUrl, breadcrumbJsonLd, site } from "../lib/site";
 
 export function Dates() {
   return (
-    <div className="bg-paper text-ink">
+    <div className="side-clear bg-paper text-ink">
       <Seo
         title="Dates"
         description="Olly Molly tour dates and selected rooms for 2026 — Ibiza, London, Paris, and more. Save the date. Get loose."

@@ -10,7 +10,7 @@ export function News() {
   const radio = useRadio();
 
   return (
-    <div className="bg-paper pt-[max(7rem,calc(env(safe-area-inset-top)+5.5rem))] text-ink">
+    <div className="side-clear bg-paper pt-[max(7rem,calc(env(safe-area-inset-top)+5.5rem))] text-ink">
       <Seo
         title="News"
         description="News from the Olly Molly house — radio, dates, releases, and shop drops."

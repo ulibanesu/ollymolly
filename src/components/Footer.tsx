@@ -13,7 +13,7 @@ export function Footer() {
 
   return (
     <footer
-      className="bg-ink px-4 py-8 pb-[max(1.5rem,env(safe-area-inset-bottom))] text-paper sm:px-6 sm:py-10 md:px-10"
+      className="side-clear bg-ink px-4 py-8 pb-[max(1.5rem,env(safe-area-inset-bottom))] text-paper sm:px-6 sm:py-10 md:px-10"
       role="contentinfo"
       aria-label="Site footer"
     >
@@ -60,28 +60,16 @@ export function Footer() {
           </h4>
           <ul className="space-y-1.5">
             <li>
-              <Link to="/shop" className="inline-flex min-h-8 items-center">
-                All
+              <Link
+                to="/shop/the-homecoming-vinyl"
+                className="inline-flex min-h-8 items-center"
+              >
+                The Homecoming
               </Link>
             </li>
             <li>
-              <Link to="/shop" className="inline-flex min-h-8 items-center">
-                Vinyl
-              </Link>
-            </li>
-            <li>
-              <Link to="/shop" className="inline-flex min-h-8 items-center">
-                Cassette
-              </Link>
-            </li>
-            <li>
-              <Link to="/shop" className="inline-flex min-h-8 items-center">
-                Apparel
-              </Link>
-            </li>
-            <li>
-              <Link to="/shop" className="inline-flex min-h-8 items-center">
-                Caps
+              <Link to="/shop/monopoly-vinyl" className="inline-flex min-h-8 items-center">
+                The Monopoly of Heart
               </Link>
             </li>
           </ul>

@@ -20,7 +20,7 @@ export function ReleaseDetail() {
 
   if (!release) {
     return (
-      <div className="bg-ink px-5 py-40 text-paper">
+      <div className="side-clear bg-ink px-5 py-40 text-paper">
         <Seo
           title="Release not found"
           description="This Olly Molly release could not be found."
@@ -36,7 +36,7 @@ export function ReleaseDetail() {
   }
 
   return (
-    <div className="bg-paper pt-[max(7rem,calc(env(safe-area-inset-top)+5.5rem))] text-ink">
+    <div className="side-clear bg-paper pt-[max(6.5rem,calc(env(safe-area-inset-top)+5rem))] text-ink lg:pt-[max(14rem,calc(env(safe-area-inset-top)+12rem))]">
       <Seo
         title={release.title}
         description={release.blurb}
@@ -84,19 +84,19 @@ export function ReleaseDetail() {
           ]),
         ]}
       />
-      <div className="grid md:grid-cols-2">
-        <div className="overflow-hidden px-4 pb-6 sm:px-5 sm:pb-8 md:px-10">
+      <div className="grid items-center gap-2 lg:grid-cols-2 lg:gap-8 xl:gap-12">
+        <div className="min-w-0 px-4 pb-4 sm:px-5 md:px-10 lg:pr-2">
           <motion.div
             initial={{ opacity: 0, x: -24 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.9, ease }}
-            className="vinyl-featured mx-auto max-w-lg overflow-hidden pr-[8%] sm:overflow-visible sm:pr-[10%]"
+            className="mx-auto w-full max-w-md pr-[16%] sm:max-w-lg lg:mx-0 lg:max-w-[440px]"
           >
             <VinylDisc cover={release.cover} title={release.title} />
           </motion.div>
         </div>
         <motion.div
-          className="flex flex-col justify-center px-4 py-10 sm:px-5 sm:py-12 md:px-14"
+          className="@container flex min-w-0 flex-col justify-center px-4 py-8 sm:px-5 sm:py-10 md:px-10 lg:py-4 lg:pr-12"
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2, ease }}
@@ -110,7 +110,7 @@ export function ReleaseDetail() {
           <p className="mt-6 text-[11px] uppercase tracking-[0.28em] text-sunset sm:mt-8">
             {release.type} · {release.date}
           </p>
-          <h1 className="wordmark mt-4 text-[clamp(2.5rem,12vw,4.5rem)] sm:text-7xl">
+          <h1 className="wordmark mt-4 max-w-full text-balance text-[clamp(2.05rem,11cqi,4.25rem)] leading-[0.86]">
             {release.title}
           </h1>
           <p className="mt-6 max-w-md text-[15px] leading-7 text-muted sm:text-base sm:leading-8">

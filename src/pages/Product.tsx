@@ -13,7 +13,7 @@ export function Product() {
 
   if (!product) {
     return (
-      <div className="bg-paper px-5 py-40 text-ink">
+      <div className="side-clear bg-paper px-5 py-40 text-ink">
         <Seo
           title="Product not found"
           description="This Olly Molly shop item could not be found."
@@ -29,7 +29,7 @@ export function Product() {
   }
 
   return (
-    <div className="bg-paper pt-[max(7rem,calc(env(safe-area-inset-top)+5.5rem))] text-ink">
+    <div className="side-clear bg-paper pt-[max(6.5rem,calc(env(safe-area-inset-top)+5rem))] text-ink lg:pt-[max(14rem,calc(env(safe-area-inset-top)+12rem))]">
       <Seo
         title={product.title}
         description={product.description}
@@ -52,7 +52,9 @@ export function Product() {
               url: absoluteUrl(`/shop/${product.slug}`),
               priceCurrency: "EUR",
               price: String(product.price),
-              availability: "https://schema.org/InStock",
+              availability: product.soldOut
+                ? "https://schema.org/SoldOut"
+                : "https://schema.org/InStock",
               itemCondition: "https://schema.org/NewCondition",
               seller: { "@id": `${site.url}/#organization` },
             },
@@ -64,8 +66,8 @@ export function Product() {
           ]),
         ]}
       />
-      <div className="grid md:grid-cols-2">
-        <div className="bg-cream overflow-hidden">
+      <div className="grid items-center lg:grid-cols-2">
+        <div className="min-w-0 overflow-hidden bg-cream">
           <TiltCard>
             <motion.img
               src={product.image}
@@ -78,7 +80,7 @@ export function Product() {
           </TiltCard>
         </div>
         <motion.div
-          className="flex flex-col justify-center px-4 py-10 sm:px-5 sm:py-14 md:px-16"
+          className="@container flex min-w-0 flex-col justify-center px-4 py-10 sm:px-5 sm:py-14 md:px-10 lg:px-12 xl:px-16"
           initial={{ opacity: 0, x: 30 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8, delay: 0.15, ease }}
@@ -91,24 +93,36 @@ export function Product() {
           </Link>
           <p className="mt-6 text-[11px] uppercase tracking-[0.28em] text-sunset sm:mt-8">
             {product.category}
-            {product.tag ? ` · ${product.tag}` : ""}
+            {product.soldOut ? " · Sold out" : product.tag ? ` · ${product.tag}` : ""}
           </p>
-          <h1 className="serif mt-4 text-[clamp(1.75rem,6vw,3rem)] sm:text-5xl">
+          <h1 className="serif mt-4 max-w-full text-balance text-[clamp(1.75rem,8cqi,3rem)] leading-tight">
             {product.title}
           </h1>
-          <p className="mt-4 text-xl">€{product.price}</p>
+          <p className={`mt-4 text-xl ${product.soldOut ? "text-muted line-through" : ""}`}>
+            €{product.price}
+          </p>
           <p className="mt-6 max-w-md text-[15px] leading-7 text-muted sm:leading-8">
             {product.description}
           </p>
-          <Magnetic>
+          {product.soldOut ? (
             <button
               type="button"
-              onClick={() => add(product.slug)}
-              className="btn-shine mt-8 min-h-12 w-full bg-ink px-8 py-3 text-[11px] uppercase tracking-[0.3em] text-paper sm:mt-10 sm:w-fit"
+              disabled
+              className="mt-8 min-h-12 w-full cursor-not-allowed border border-ink/20 px-8 py-3 text-[11px] uppercase tracking-[0.3em] text-muted sm:mt-10 sm:w-fit"
             >
-              Add to bag
+              Sold out
             </button>
-          </Magnetic>
+          ) : (
+            <Magnetic>
+              <button
+                type="button"
+                onClick={() => add(product.slug)}
+                className="btn-shine mt-8 min-h-12 w-full bg-ink px-8 py-3 text-[11px] uppercase tracking-[0.3em] text-paper sm:mt-10 sm:w-fit"
+              >
+                Add to bag
+              </button>
+            </Magnetic>
+          )}
         </motion.div>
       </div>
     </div>
